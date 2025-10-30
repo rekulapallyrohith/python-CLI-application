@@ -1,0 +1,24 @@
+import argparse
+
+from argparse import Namespace
+
+def main(args:Namespace)-> None:
+    if args.operation == "add":
+        result = sum(args.numbers)
+        print(result)
+    elif args.operation == "sub":
+        result = args.number1 - args.number2
+        print(result)
+    elif args.operation == "mul":
+        result = args.number1 * args.number2
+        print(result)
+    elif args.operation == "div":
+        result = float(args.number1 / args.number2)
+        print(result)
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser("calcv2", description="This is calculator")
+    parser.add_argument("operation", choices=["add", "sub", "div", "mul"])
+    parser.add_argument("numbers", nargs='+',type=int)
+    args = parser.parse_args()
+    main(args)
